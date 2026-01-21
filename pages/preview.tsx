@@ -30,7 +30,6 @@ export default function Preview() {
 
     setDownloading(true)
     try {
-      // Send slides to API to generate PDF on server
       const response = await fetch('/api/generate-pdf', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -41,10 +40,7 @@ export default function Preview() {
         throw new Error('PDF generation failed')
       }
 
-      // Get the PDF blob from server
       const blob = await response.blob()
-      
-      // Create download link
       const url = window.URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.style.display = 'none'
@@ -52,11 +48,10 @@ export default function Preview() {
       a.download = 'pitch-deck.pdf'
       document.body.appendChild(a)
       a.click()
-      
-      // Cleanup
+
       window.URL.revokeObjectURL(url)
       document.body.removeChild(a)
-      
+
       alert('✅ PDF downloaded successfully!')
     } catch (error) {
       console.error('Download error:', error)
@@ -135,22 +130,19 @@ export default function Preview() {
 
           {/* Slide Content */}
           <div
-            className="rounded-3xl shadow-2xl overflow-hidden border border-white/10"
+            className="rounded-3xl shadow-2xl overflow-hidden border border-white/10 relative animate-scale-in"
             style={{
               aspectRatio: '16/9',
               backgroundColor: slide.backgroundColor
             }}
           >
             <div className="h-full flex flex-col justify-center px-16 py-12">
-              {slide.icon && (
-                <div className="text-7xl mb-8">{slide.icon}</div>
-              )}
-              <h2 className="text-6xl font-black mb-10 tracking-tight leading-tight" style={{ color: slide.textColor || '#FFFFFF' }}>{slide.title}</h2>
+              <h2 className="text-6xl font-black mb-10 tracking-tight leading-tight text-white animate-slide-left">{slide.title}</h2>
               <div className="space-y-6">
                 {slide.content.map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-6 group">
-                    <div className="w-3 h-3 rounded-full mt-3 flex-shrink-0 opacity-80" style={{ backgroundColor: slide.textColor || '#FFFFFF' }}></div>
-                    <p className="text-2xl font-medium tracking-wide leading-relaxed opacity-90" style={{ color: slide.textColor || '#FFFFFF' }}>{item}</p>
+                  <div key={idx} className="flex items-start gap-6 group opacity-0 animate-slide-up" style={{ animationDelay: `${(idx + 2) * 150}ms` }}>
+                    <div className="w-3 h-3 rounded-full bg-white mt-3 flex-shrink-0 opacity-80"></div>
+                    <p className="text-2xl font-medium tracking-wide leading-relaxed opacity-90 text-white">{item}</p>
                   </div>
                 ))}
               </div>

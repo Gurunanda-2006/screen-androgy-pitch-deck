@@ -9,80 +9,31 @@ export default function TemplatePreviewById() {
   
   const [currentSlide, setCurrentSlide] = useState(0)
 
-  // All templates data
+  // All 23 templates data
   const templatesData: Record<string, any> = {
-    '1': { 
-      title: 'Movie Pitch Deck', 
-      folder: 'film pitch deck', 
-      slides: [1, 2, 3, 4],
-      tags: ['professional', 'pitch']
-    },
-    '2': { 
-      title: 'Film Analysis', 
-      folder: 'film festival pitch deck', 
-      slides: [1, 2, 3, 4],
-      tags: ['academic', 'analysis']
-    },
-    '3': { 
-      title: 'Character Breakdown', 
-      folder: 'film pitch deck', 
-      slides: [5, 6, 7, 8],
-      tags: ['character', 'development']
-    },
-    '4': { 
-      title: 'Cinematography Deck', 
-      folder: 'film festival pitch deck', 
-      slides: [5, 6, 7, 8],
-      tags: ['cinematography', 'visuals']
-    },
-    '5': { 
-      title: 'Sound Design Pitch', 
-      folder: 'film pitch deck', 
-      slides: [9, 10, 11, 12],
-      tags: ['audio', 'sound']
-    },
-    '6': { 
-      title: 'Color Grading Guide', 
-      folder: 'film festival pitch deck', 
-      slides: [9, 10, 11, 12],
-      tags: ['color', 'post-production']
-    },
-    '7': { 
-      title: 'Production Design', 
-      folder: 'film pitch deck', 
-      slides: [13, 14, 15, 16],
-      tags: ['design', 'art']
-    },
-    '8': { 
-      title: 'Script Breakdown', 
-      folder: 'film festival pitch deck', 
-      slides: [13, 14, 15, 1],
-      tags: ['screenplay', 'writing']
-    },
-    '9': { 
-      title: 'Crew & Talent Deck', 
-      folder: 'film pitch deck', 
-      slides: [17, 18, 19, 20],
-      tags: ['crew', 'casting']
-    },
-    '10': { 
-      title: 'VFX & Post Pipeline', 
-      folder: 'film pitch deck', 
-      slides: [2, 8, 14, 21],
-      tags: ['vfx', 'post-production']
-    },
-    '11': { 
-      title: 'Lighting Design', 
-      folder: 'film festival pitch deck', 
-      slides: [3, 7, 11, 15],
-      tags: ['lighting', 'cinematography']
-    },
-    '12': { 
-      title: 'Editing Workflow', 
-      folder: 'film festival pitch deck', 
-      slides: [4, 8, 12, 2],
-      tags: ['editing', 'post-production']
-    }
+    '1': { title: 'Cinema Exhibition', folder: 'cinema', slides: [14, 15, 16, 17], ext: 'jpg' },
+    '2': { title: 'Documentary Pitch', folder: 'Documentary PitchDeck', slides: [1, 2, 3, 4], ext: 'jpg' },
+    '3': { title: 'Documentary Production', folder: 'Documentary PitchDeck', slides: [5, 6, 7, 8], ext: 'jpg' },
+    '4': { title: 'Documentary Funding', folder: 'Documentary PitchDeck', slides: [9, 10, 11, 12], ext: 'jpg' },
+    '5': { title: 'Festival Submission', folder: 'film festival pitch deck', slides: [1, 2, 3, 4], ext: 'png' },
+    '6': { title: 'Festival Strategy', folder: 'film festival pitch deck', slides: [5, 6, 7, 8], ext: 'png' },
+    '7': { title: 'Festival Marketing', folder: 'film festival pitch deck', slides: [9, 10, 11, 12], ext: 'png' },
+    '8': { title: 'Feature Film Pitch', folder: 'film pitch deck', slides: [1, 2, 3, 4], ext: 'png' },
+    '9': { title: 'Story & Vision', folder: 'film pitch deck', slides: [5, 6, 7, 8], ext: 'png' },
+    '10': { title: 'Director\'s Vision', folder: 'film pitch deck', slides: [9, 10, 11, 12], ext: 'png' },
+    '11': { title: 'Production Plan', folder: 'film pitch deck', slides: [13, 14, 15, 16], ext: 'png' },
+    '12': { title: 'Budget & Schedule', folder: 'film pitch deck', slides: [17, 18, 19, 20], ext: 'png' },
+    '13': { title: 'Production Proposal', folder: 'Film production proposal', slides: [10, 11, 12, 13], ext: 'jpg' },
+    '14': { title: 'Sponsorship Package', folder: 'Film sponsorship proposal', slides: [2, 3, 4, 5], ext: 'jpg' },
+    '15': { title: 'Indie Film Concept', folder: 'Indie Film Pitch Deck', slides: [1, 2, 3, 4], ext: 'jpg' },
+    '16': { title: 'Indie Story Arc', folder: 'Indie Film Pitch Deck', slides: [5, 6, 7, 8], ext: 'jpg' },
+    '17': { title: 'Indie Cast & Crew', folder: 'Indie Film Pitch Deck', slides: [9, 10, 11, 12], ext: 'jpg' },
+    '18': { title: 'Indie Financing', folder: 'Indie Film Pitch Deck', slides: [13, 14, 15, 16], ext: 'jpg' },
+    '19': { title: 'Indie Distribution', folder: 'Indie Film Pitch Deck', slides: [17, 18, 19, 20], ext: 'jpg' },
+    '20': { title: 'Post-Production Workflow', folder: 'Post-Production Bringing Film to Life', slides: [1, 2, 3, 4], ext: 'png' },
+    '21': { title: 'Film Screening Event', folder: 'screening', slides: [18, 19, 20, 21], ext: 'jpg' },
+    '22': { title: 'Short Film Pitch', folder: 'short film proposal', slides: [6, 7, 8, 9], ext: 'jpg' },
+    '23': { title: 'Streaming Distribution', folder: 'streaming', slides: [1, 5, 6, 7], ext: 'mixed' },
   }
 
   const template = templatesData[id as string]
@@ -97,6 +48,15 @@ export default function TemplatePreviewById() {
 
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev - 1 + template.slides.length) % template.slides.length)
+  }
+
+  // Handle mixed extensions
+  const getImagePath = (slideNum: number) => {
+    if (template.ext === 'mixed') {
+      if (slideNum === 1) return `/${template.folder}/${slideNum}.jpg`
+      return `/${template.folder}/${slideNum}.png`
+    }
+    return `/${template.folder}/${slideNum}.${template.ext}`
   }
 
   return (
@@ -147,8 +107,8 @@ export default function TemplatePreviewById() {
         <div className="bg-white rounded-lg shadow-2xl max-w-5xl w-full" style={{ aspectRatio: '16/9' }}>
           <div className="relative w-full h-full">
             <Image
-              src={`/${template.folder}/${template.slides[currentSlide]}.png`}
-              alt={`Slide ${template.slides[currentSlide]}`}
+              src={getImagePath(template.slides[currentSlide])}
+              alt={`Slide ${currentSlide + 1}`}
               fill
               className="object-contain"
               priority
@@ -170,7 +130,7 @@ export default function TemplatePreviewById() {
         <div className="flex gap-3">
           {template.slides.map((slideNum: number, idx: number) => (
             <button
-              key={slideNum}
+              key={idx}
               onClick={() => setCurrentSlide(idx)}
               className={`relative flex-shrink-0 w-32 h-20 rounded border-2 transition-all ${
                 currentSlide === idx 
@@ -179,8 +139,8 @@ export default function TemplatePreviewById() {
               }`}
             >
               <Image
-                src={`/${template.folder}/${slideNum}.png`}
-                alt={`Thumbnail ${slideNum}`}
+                src={getImagePath(slideNum)}
+                alt={`Thumbnail ${idx + 1}`}
                 fill
                 className="object-cover rounded"
               />

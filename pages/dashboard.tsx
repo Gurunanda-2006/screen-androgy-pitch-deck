@@ -8,13 +8,15 @@ export default function Dashboard() {
   const [searchQuery, setSearchQuery] = useState('')
 
   const templates = [
+    // Old templates from film pitch deck and film festival pitch deck
     {
       id: 'movie-pitch',
       title: 'Movie Pitch Deck',
       folder: 'film pitch deck',
       tags: ['professional', 'pitch'],
       thumbnail: '/film pitch deck/1.png',
-      gradient: 'from-green-600 to-green-800'
+      gradient: 'from-green-600 to-green-800',
+      isOldTemplate: true
     },
     {
       id: 'film-analysis',
@@ -22,119 +24,139 @@ export default function Dashboard() {
       folder: 'film festival pitch deck',
       tags: ['academic', 'analysis'],
       thumbnail: '/film festival pitch deck/1.png',
-      gradient: 'from-green-700 to-green-900'
+      gradient: 'from-green-700 to-green-900',
+      isOldTemplate: true
+    },
+    // New templates
+    {
+      id: '7',
+      title: 'Indie Film Pitch',
+      folder: 'Indie Film Pitch Deck',
+      tags: ['indie', 'pitch'],
+      thumbnail: '/Indie Film Pitch Deck/1.jpg',
+      gradient: 'from-green-600 to-green-800',
+      isOldTemplate: false
+    },
+    {
+      id: '12',
+      title: 'Post-Production',
+      folder: 'Post-Production Bringing Film to Life',
+      tags: ['post-production', 'editing'],
+      thumbnail: '/Post-Production Bringing Film to Life/1.png',
+      gradient: 'from-emerald-600 to-emerald-800',
+      isOldTemplate: false
     },
   ]
 
-  const recentPresentations = [
-    { title: 'Sample Pitch Deck', date: 'Apr 4, 2025' },
-    { title: 'Movie Analysis', date: 'Apr 2, 2025' }
-  ]
+  const recentPresentations: any[] = []
+
+  const handleTemplateClick = (template: any) => {
+    if (template.isOldTemplate) {
+      router.push(`/template/${template.folder}`)
+    } else {
+      router.push(`/template-preview/${template.id}`)
+    }
+  }
 
   return (
-    <div className="flex h-screen bg-slate-50 font-sans">
+    <div className="flex h-screen bg-gray-50">
       {/* Sidebar */}
-      <div className="w-64 glass-morphism border-r border-slate-200/50 flex flex-col z-10 shadow-xl shadow-slate-200/50">
-        <div className="p-8">
-          <div className="flex items-center gap-3 group cursor-pointer">
-            <div className="p-2.5 bg-white rounded-xl shadow-sm border border-slate-100 group-hover:rotate-6 transition-transform duration-300">
-              <Image src="/logo.png" alt="Logo" width={24} height={24} />
+      <div className="w-52 bg-white border-r border-gray-200 flex flex-col">
+        <div className="p-6 border-b border-gray-200 animate-slide-left">
+          <div className="flex items-center gap-3">
+            <div className="animate-float">
+              <Image src="/logo.png" alt="Logo" width={32} height={32} className="object-contain" />
             </div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-800">Screen Pitch</h1>
+            <h1 className="text-lg font-bold">Screen Pitch AI</h1>
           </div>
         </div>
 
-        <div className="px-6 mb-8">
-          <div className="flex items-center gap-3 p-3 bg-white/40 rounded-2xl border border-white/60 shadow-sm transition-all hover:shadow-md cursor-default">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-slate-200 to-slate-100 flex items-center justify-center shadow-inner">
-              <span className="text-lg">👤</span>
+        <div className="p-4 border-b border-gray-200">
+          <div className="flex items-center gap-2 text-sm text-gray-600 mb-2">
+            <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
+              <span className="text-xs">👤</span>
             </div>
-            <div className="overflow-hidden">
-              <p className="font-semibold text-slate-800 text-sm truncate uppercase tracking-wider">Guest User</p>
-              <p className="text-[10px] text-emerald-600 font-bold tracking-widest uppercase">Premium Plan</p>
+            <div>
+              <p className="font-medium text-gray-900">Not signed in</p>
+              <p className="text-xs">Please log in</p>
             </div>
           </div>
         </div>
 
-        <nav className="flex-1 px-4 space-y-6">
-          <div>
-            <p className="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Main Menu</p>
-            <div className="space-y-1">
-              <button className="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold bg-emerald-600 text-white rounded-xl shadow-lg shadow-emerald-200 transition-all active:scale-95">
-                <svg className="w-5 h-5 opacity-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                </svg>
-                Dashboard
-              </button>
-              <button className="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-slate-600 hover:bg-white/60 hover:text-emerald-600 rounded-xl transition-all duration-200 group">
-                <div className="w-5 h-5 rounded-lg bg-slate-200 group-hover:bg-emerald-100 transition-colors" />
-                My Profile
-              </button>
-              <button className="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-slate-600 hover:bg-white/60 hover:text-emerald-600 rounded-xl transition-all duration-200 group">
-                <div className="w-5 h-5 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all">⚙️</div>
-                Settings
-              </button>
-            </div>
+        <nav className="flex-1 p-4">
+          <div className="space-y-1">
+            <button className="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium bg-gray-100 text-gray-900 rounded-lg">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+              Home
+            </button>
+            <button className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">
+              <div className="w-5 h-5 rounded-full bg-gray-300" />
+              Profile
+            </button>
+            <button className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">
+              <div className="w-5 h-5 flex items-center justify-center">⚙️</div>
+              Settings
+            </button>
           </div>
         </nav>
 
-        <div className="p-6">
-          <button className="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold text-slate-500 hover:bg-red-50 hover:text-red-500 rounded-xl transition-all duration-200">
+        <div className="p-4 border-t border-gray-200">
+          <button className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">
             <LogOut size={18} />
-            Sign Out
+            Logout
           </button>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 overflow-auto bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px]">
-        <div className="max-w-7xl mx-auto p-12 animate-fade-in">
+      <div className="flex-1 overflow-auto">
+        <div className="p-8">
           {/* My Presentations */}
-          <div className="mb-16">
-            <div className="flex items-end justify-between mb-10">
+          <div className="mb-12">
+            <div className="flex items-center justify-between mb-6">
               <div>
-                <h2 className="text-4xl font-extrabold text-slate-900 tracking-tight mb-2">My Studio</h2>
-                <div className="flex items-center gap-4 text-slate-500">
-                  <div className="flex items-center gap-1.5 px-3 py-1 bg-white rounded-full border border-slate-200 text-xs font-semibold shadow-sm">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> 12 Presentatons
-                  </div>
-                  <p className="text-sm">Manage your professional pitch decks</p>
-                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-1">My Presentations</h3>
+                <p className="text-gray-600">Create and manage your presentations</p>
               </div>
-              <div className="flex items-center gap-4">
-                <div className="relative group">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-600 transition-colors" size={18} />
-                  <input
-                    type="text"
-                    placeholder="Search studio..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-12 pr-6 py-3 bg-white border border-slate-200 rounded-2xl w-80 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 shadow-sm transition-all"
-                  />
-                </div>
-                <button
-                  onClick={() => router.push('/create')}
-                  className="px-8 py-3 bg-slate-900 text-white rounded-2xl hover:bg-slate-800 transition-all font-bold shadow-xl shadow-slate-200 active:scale-95 flex items-center gap-3"
-                >
-                  <span className="text-xl">+</span> New Pitch
-                </button>
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+                <input
+                  type="text"
+                  placeholder="Search presentations..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg w-72 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="flex items-center justify-between mb-4 animate-fade-in delay-200">
+              <div className="flex items-center gap-2 text-gray-700">
+                <Clock size={20} />
+                <h4 className="font-semibold">Recent Presentations</h4>
+              </div>
+              <button
+                onClick={() => router.push('/create')}
+                className="px-6 py-2.5 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors font-medium shadow-sm active:scale-95"
+              >
+                + Create New
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {recentPresentations.map((pres, idx) => (
-                <div key={idx} className="group relative bg-white border border-slate-100 rounded-3xl p-6 hover:shadow-2xl hover:shadow-emerald-500/10 hover:-translate-y-2 transition-all duration-300 cursor-pointer overflow-hidden shadow-sm">
-                  <div className="flex items-center justify-center aspect-[4/3] bg-gradient-to-br from-slate-50 to-slate-100 rounded-2xl mb-6 relative overflow-hidden group-hover:from-emerald-50 group-hover:to-emerald-100 transition-colors">
-                    <Folder size={48} className="text-slate-300 group-hover:text-emerald-400 transition-colors duration-300 relative z-10" />
-                    <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-400/5 rounded-full -mr-12 -mt-12 group-hover:scale-150 transition-transform duration-700" />
+                <div
+                  key={idx}
+                  className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all cursor-pointer opacity-0 animate-slide-up"
+                  style={{ animationDelay: `${(idx + 3) * 100}ms` }}
+                >
+                  <div className="flex items-center justify-center h-32 bg-gray-100 rounded-lg mb-4 group-hover:bg-gray-200 transition-colors">
+                    <Folder size={48} className="text-gray-400 group-hover:scale-110 transition-transform" />
                   </div>
-                  <div>
-                    <h4 className="font-bold text-slate-800 text-lg mb-1 group-hover:text-emerald-700 transition-colors">{pres.title}</h4>
-                    <div className="flex items-center gap-2 text-slate-400 text-[10px] font-bold uppercase tracking-widest">
-                      <Clock size={12} />
-                      {pres.date}
-                    </div>
-                  </div>
+                  <h4 className="font-semibold text-gray-900 mb-1">{pres.title}</h4>
+                  <p className="text-xs text-gray-500">Updated {pres.date}</p>
                 </div>
               ))}
             </div>
@@ -142,58 +164,55 @@ export default function Dashboard() {
 
           {/* Templates */}
           <div>
-            <div className="flex items-center justify-between mb-8">
-              <div className="flex items-baseline gap-4">
-                <h3 className="text-2xl font-bold text-slate-900">Premium Templates</h3>
-                <span className="text-sm text-slate-400 font-medium tracking-tight">Hand-crafted professional designs</span>
-              </div>
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-2xl font-bold text-gray-900">Templates</h3>
               <button
                 onClick={() => router.push('/templates')}
-                className="px-5 py-2 bg-white text-slate-600 hover:text-emerald-600 rounded-xl border border-slate-200 font-bold text-sm transition-all flex items-center gap-2 shadow-sm hover:shadow-md"
+                className="text-primary-600 hover:text-primary-700 font-medium flex items-center gap-1"
               >
-                Explore More
+                View All
                 <span>→</span>
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {templates.map((template) => (
                 <div
                   key={template.id}
-                  onClick={() => router.push(`/template/${template.folder}`)}
-                  className="group relative cursor-pointer bg-white rounded-[2rem] shadow-sm hover:shadow-3xl transition-all duration-500 overflow-hidden border border-slate-100"
+                  onClick={() => handleTemplateClick(template)}
+                  className="group cursor-pointer bg-slate-900 rounded-2xl shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden border border-slate-800 opacity-0 animate-slide-up hover:-translate-y-3 hover:scale-[1.02] active:scale-95 shine-effect"
+                  style={{ animationDelay: `${(templates.indexOf(template) + 5) * 100}ms` }}
                 >
-                  <div className="relative h-[22rem] overflow-hidden">
-                    <div className="absolute inset-0">
-                      <Image
-                        src={template.thumbnail}
-                        alt={template.title}
-                        fill
-                        className="object-cover transition-transform duration-700 group-hover:scale-110"
-                      />
-                    </div>
+                  {/* Full Bleed Template Image */}
+                  <div className="relative h-72 overflow-hidden">
+                    <Image
+                      src={template.thumbnail}
+                      alt={template.title}
+                      fill
+                      className="object-cover group-hover:scale-110 transition-transform duration-700"
+                    />
 
-                    <div className={`absolute inset-0 bg-gradient-to-br ${template.gradient} opacity-80 mix-blend-multiply group-hover:opacity-60 transition-opacity`}></div>
+                    {/* Cinematic Dark Gradient Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-70 transition-opacity duration-500"></div>
 
-                    <div className="absolute inset-0 flex items-center justify-center p-12">
-                      <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border-4 border-white/30 backdrop-blur-[2px] transform -rotate-2 group-hover:rotate-0 transition-all duration-500">
-                        <Image
-                          src={template.thumbnail}
-                          alt={template.title}
-                          fill
-                          className="object-contain"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="absolute inset-0 flex flex-col justify-end p-8 bg-gradient-to-t from-black/60 to-transparent">
-                      <h3 className="text-4xl font-black text-white leading-tight">{template.title}</h3>
-                      <div className="mt-4 flex gap-2">
+                    {/* Content Overlay */}
+                    <div className="absolute inset-0 flex flex-col justify-end p-6">
+                      <div className="flex gap-2 mb-3 transform group-hover:-translate-y-1 transition-transform duration-500">
                         {template.tags.map((tag, idx) => (
-                          <span key={idx} className="text-[10px] px-3 py-1 bg-white/20 backdrop-blur-md text-white border border-white/30 rounded-full font-black uppercase tracking-widest">
+                          <span key={idx} className="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-md font-bold">
                             {tag}
                           </span>
                         ))}
+                      </div>
+                      <h3 className="text-3xl font-black text-white leading-tight transition-all duration-500 group-hover:translate-x-2">
+                        {template.title}
+                      </h3>
+                    </div>
+
+                    {/* Play/Preview Hint on Hover */}
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all duration-500 transform scale-50 group-hover:scale-100">
+                      <div className="w-16 h-16 bg-white/20 backdrop-blur-xl rounded-full flex items-center justify-center border border-white/30">
+                        <div className="w-0 h-0 border-t-[8px] border-t-transparent border-l-[12px] border-l-white border-b-[8px] border-b-transparent ml-1"></div>
                       </div>
                     </div>
                   </div>

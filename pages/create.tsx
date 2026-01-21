@@ -44,7 +44,7 @@ export default function Create() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-green-50">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-6 py-4 shadow-sm">
+      <div className="bg-white border-b border-gray-200 px-6 py-4 shadow-sm animate-fade-in">
         <div className="max-w-4xl mx-auto flex items-center gap-4">
           <button
             onClick={() => router.back()}
@@ -53,7 +53,7 @@ export default function Create() {
             <ArrowLeft size={20} />
           </button>
           <div className="flex items-center gap-3 pl-4 border-l border-slate-200">
-            <div className="p-1.5 bg-slate-50 rounded-lg border border-slate-100 shadow-sm">
+            <div className="p-1.5 bg-slate-50 rounded-lg border border-slate-100 shadow-sm animate-float">
               <Image src="/logo.png" alt="Logo" width={20} height={20} />
             </div>
             <h1 className="text-xl font-bold text-slate-800">Create Pitch Deck</h1>
@@ -63,9 +63,9 @@ export default function Create() {
 
       {/* Main Content */}
       <div className="max-w-4xl mx-auto px-6 py-12">
-        <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-8">
+        <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-8 animate-slide-up">
           <div className="flex items-start gap-4 mb-6">
-            <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center flex-shrink-0 animate-scale-in">
               <span className="text-2xl">🎬</span>
             </div>
             <div>
@@ -120,7 +120,7 @@ export default function Create() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-primary-600 mt-0.5">•</span>
-                  <span>Green-themed color palette</span>
+                  <span>Cinematic neutral color palette</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-primary-600 mt-0.5">•</span>
